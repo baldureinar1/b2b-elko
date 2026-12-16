@@ -96,33 +96,20 @@
       .updates { flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) { .messages a[inert] { transform: none; } }
-    @property --panel-angle {
-      syntax: "<angle>";
-      inherits: false;
-      initial-value: 0deg;
+    .hero-bottom .qr-panel { inset: auto; }
+    .hero-bottom .cta:is(:hover, :active) { transform: none; }
+    .panel-trace {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 1; overflow: visible; pointer-events: none; fill: none;
+      stroke-linecap: round; stroke: #a9e476; stroke-width: clamp(2px, .16vw, 6px);
     }
-    @keyframes panel-glint {
-      0% { --panel-angle: -70deg; opacity: 0; }
-      6%, 43% { opacity: .88; }
-      50%, 100% { --panel-angle: 290deg; opacity: 0; }
+    .panel-trace path { animation: trace-panels 15s linear infinite; }
+    @keyframes trace-panels {
+      from { stroke-dashoffset: var(--tail); }
+      to { stroke-dashoffset: calc(var(--tail) - var(--length)); }
     }
-    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-      @supports (mask-composite: exclude) {
-        .hero-bottom :is(.cta, .qr-panel) { position: relative; }
-        .hero-bottom :is(.cta, .qr-panel)::after {
-          content: "";
-          position: absolute;
-          inset: -1px;
-          border-radius: inherit;
-          padding: clamp(2px, .14vw, 5px);
-          pointer-events: none;
-          background: conic-gradient(from var(--panel-angle), transparent, #9ac96780 38deg, #c6f69a 56deg, transparent 76deg);
-          mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-          mask-composite: exclude;
-          animation: panel-glint 16s linear infinite;
-        }
-        .hero-bottom .qr-panel::after { animation-delay: -8s; }
-      }
+    @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+      .panel-trace { display: none; }
     }
   </style>
 </head>
@@ -148,6 +135,7 @@
         <p lang="en" class="subtitle">Business To Business Services</p>
       </div>
       <div class="hero-bottom">
+        <svg class="panel-trace" aria-hidden="true" focusable="false"></svg>
         <a class="cta" href="https://elko.is/b2b">
           <svg class="cta-globe" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
@@ -205,6 +193,47 @@
     document.querySelectorAll('header, main, .service-heading, .hero-bottom').forEach(
       element => layoutObserver.observe(element)
     );
+
+    // Trace a single closed route, starting at the inner midpoint of the first panel.
+    const panelRow = document.querySelector('.hero-bottom');
+    const trace = panelRow.querySelector('.panel-trace');
+    const firstPanel = panelRow.querySelector('.cta');
+    const secondPanel = panelRow.querySelector('.qr-panel');
+    function drawTrace() {
+      const stacked = secondPanel.offsetTop > firstPanel.offsetTop;
+      const width = firstPanel.offsetWidth - 1;
+      const height = firstPanel.offsetHeight - 1;
+      const r = Math.min(parseFloat(getComputedStyle(firstPanel).borderRadius), width/2, height/2);
+      const across = stacked ? height : width;
+      const half = (stacked ? width : height) / 2;
+      const gap = (stacked ? secondPanel.offsetTop : secondPanel.offsetLeft) - across;
+      const corner = (x, y) => 'a ' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + y;
+      function lap(sign) {
+        const side = sign * (half - r);
+        const edge = sign * (across - 2*r);
+        const bend = sign * r;
+        return ['v',side,corner(-bend,bend),'h',-edge,corner(-bend,-bend),
+          'v',-2*side,corner(bend,-bend),'h',edge,corner(bend,bend),'v',side].join(' ');
+      }
+      const route = ['M',across,half,lap(1),'h',gap,lap(-1),'h',-gap,'Z'].join(' ');
+      trace.replaceChildren();
+      const length = 4*(across + 2*half - 4*r + Math.PI*r) + 2*gap;
+      trace.style.setProperty('--length', length + 'px');
+      // Nested dashes share a leading edge, producing one tapered luminous trail.
+      for (const [fraction,opacity] of [[.27,.12],[.20,.19],[.14,.30],[.085,.45],[.04,.8]]) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        const tail = across * fraction;
+        path.setAttribute('d', route);
+        path.setAttribute('transform', stacked ? 'matrix(0 1 1 0 .5 .5)' : 'translate(.5 .5)');
+        path.setAttribute('stroke-dasharray', tail + ' ' + (length - tail));
+        path.setAttribute('opacity', opacity);
+        path.style.setProperty('--tail', tail + 'px');
+        if (fraction === .04) path.style.stroke = '#e1ffc4';
+        trace.append(path);
+      }
+    }
+    const traceObserver = new ResizeObserver(drawTrace);
+    [panelRow, firstPanel, secondPanel].forEach(panel => traceObserver.observe(panel));
 
     // Keep each message in the same grid cell so the display never shifts.
     const messages = [...document.querySelectorAll('.messages a')];
