@@ -81,6 +81,34 @@
       .updates { flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) { .messages a[inert] { transform: none; } }
+    @property --panel-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @keyframes panel-glint {
+      0% { --panel-angle: -70deg; opacity: 0; }
+      6%, 43% { opacity: .88; }
+      50%, 100% { --panel-angle: 290deg; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      @supports (mask-composite: exclude) {
+        .hero-bottom :is(.cta, .qr-panel) { position: relative; }
+        .hero-bottom :is(.cta, .qr-panel)::after {
+          content: "";
+          position: absolute;
+          inset: -1px;
+          border-radius: inherit;
+          padding: clamp(2px, .14vw, 5px);
+          pointer-events: none;
+          background: conic-gradient(from var(--panel-angle), transparent, #9ac96780 38deg, #c6f69a 56deg, transparent 76deg);
+          mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+          mask-composite: exclude;
+          animation: panel-glint 16s linear infinite;
+        }
+        .hero-bottom .qr-panel::after { animation-delay: -8s; }
+      }
+    }
   </style>
 </head>
 <body>
