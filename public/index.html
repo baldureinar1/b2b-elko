@@ -12,8 +12,8 @@
   <style>
     .phones { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; font-size: var(--small); }
     @media (max-width: 700px) {
-      .header-contact > a { font-size: min(26px, 5.5vw); }
-      .phones, .phones a { font-size: min(26px, 4.6vw); }
+      .header-contact > a { font-size: 23px; }
+      .phones, .phones a { font-size: min(23px, 4.9vw); }
     }
     .subtitle { position: relative; z-index: 1; margin: 0 0 .2em; font-size: 7.15vw; line-height: 1.1; font-family: 'Elkjop Headline', Arial, sans-serif; font-weight: 400; width: 100%; color: white;
       background: linear-gradient(110deg, #fff 0%, #6aa334 40%, #fff 65%, #6aa334 100%);
@@ -24,8 +24,7 @@
       animation: enter 1.2s .15s both, text-shimmer 18s ease-in-out infinite;
     }
     @media (min-width: 701px) {
-      .header-contact { --small: max(21px, 2.65vw); column-gap: 4vw; }
-      .header-contact a { opacity: 1; font-weight: 500; }
+      .header-contact { --small: clamp(23px, 1.55vw, 60px); }
       .title-service { font-size: 12.3824vw; padding-bottom: .06em; }
       main { padding: 0; justify-content: space-evenly; }
       .qr-panel { position: static; }
