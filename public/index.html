@@ -97,6 +97,9 @@
     }
     @media (prefers-reduced-motion: reduce) { .messages a[inert] { transform: none; } }
     .hero-bottom .qr-panel { inset: auto; }
+    @media (min-width: 901px) {
+      .hero-bottom .qr-panel { justify-self: end; width: fit-content; max-width: 100%; }
+    }
     @property --panel-angle {
       syntax: "<angle>";
       inherits: false;
