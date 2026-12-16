@@ -10,11 +10,18 @@
   <link rel="stylesheet" href="./style.css?v=2bef4b92fc14">
   <script src="./screen.js" defer></script>
   <style>
-    .subtitle { position: relative; z-index: 1; margin: 0 0 .5em; font-size: max(18px, 4.5vw); line-height: 1.1; font-weight: 500; color: white; }
+    .subtitle { position: relative; z-index: 1; margin: 0 0 .5em; font-size: max(18px, 4.5vw); line-height: 1.1; font-weight: 500; width: 100%; color: white;
+      background: linear-gradient(110deg, #fff 0%, #6aa334 40%, #fff 65%, #6aa334 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: enter 1.2s .15s both, text-shimmer 18s ease-in-out infinite;
+    }
     @media (min-width: 701px) {
       .title-brand img { width: 12vw; }
       .title-brand { margin-bottom: .6vw; }
-      .title-service { font-size: 13vw; padding-bottom: .06em; background: none; color: white; -webkit-text-fill-color: currentColor; }
+      .title-service { font-size: 13vw; padding-bottom: .06em; }
       main { padding: 0; justify-content: space-evenly; }
       .qr-panel { position: static; }
       .hero-bottom { margin-top: 0; }
