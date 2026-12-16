@@ -56,12 +56,12 @@
     }
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
-    .cta { --green: #88af38; --link-ink: #002762; color: #201645; font-size: clamp(26px, 1.72vw, 66px); min-height: 96px; padding: 13px 13px 13px 40px; }
+    .cta { --green: #88af38; font-size: clamp(26px, 1.72vw, 66px); min-height: 96px; padding: 13px 13px 13px 40px; }
     .cta .arrow { width: clamp(68px, 4vw, 152px); font-size: clamp(29px, 1.87vw, 70px); }
     .cta:hover { background: #96b93b; }
     .cta-copy { gap: .04em; }
     .cta-copy > :first-child { font-size: .82em; font-weight: 400; }
-    .cta-url { color: var(--link-ink); font-size: 1.18em; font-weight: 500; opacity: 1; }
+    .cta-url { font-size: 1.18em; font-weight: 500; opacity: 1; }
     @media (max-width: 450px) {
       .cta { padding: 10px 10px 10px 6vw; gap: 4vw; font-size: 5.4vw; min-height: 0; }
       .cta .arrow { width: 15vw; font-size: 6vw; }
