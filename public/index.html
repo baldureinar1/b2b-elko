@@ -87,12 +87,13 @@
   <script>
     // Move only the controls, keeping the heading and footer in their original positions.
     const contactRow = document.querySelector('header');
+    const displayPage = document.querySelector('.page');
     const headingGroup = document.querySelector('.service-heading');
     const titleLine = document.querySelector('.title-service');
 
     function centerContactRow() {
       const gap = headingGroup.getBoundingClientRect().top -
-        document.querySelector('.page').getBoundingClientRect().top - contactRow.offsetHeight;
+        displayPage.getBoundingClientRect().top - contactRow.offsetHeight;
       // Allow for the headline font's whitespace above the capitals.
       const inset = parseFloat(getComputedStyle(titleLine).fontSize) * 0.15;
       contactRow.style.setProperty('--contact-offset', Math.max(0, (gap + inset) / 2) + 'px');
