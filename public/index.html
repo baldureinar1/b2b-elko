@@ -56,15 +56,32 @@
     }
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
-    .cta { --green: #88af38; background: #07102d90; border-color: #ffffff1c; box-shadow: none; font-size: clamp(26px, 1.72vw, 66px); min-height: 96px; padding: 13px 13px 13px 40px; }
-    .cta .arrow { background: var(--green); color: var(--navy); width: clamp(68px, 4vw, 152px); font-size: clamp(29px, 1.87vw, 70px); }
+    .cta {
+      --green: #94bb48;
+      background: #07102d90;
+      border-color: #ffffff1c;
+      border-radius: 999px;
+      box-shadow: none;
+      font-size: clamp(22px, 2vw, 80px);
+      padding: .72em 1em .72em 2em;
+      gap: 2em;
+      min-height: 4.5em;
+      max-width: 100%;
+    }
+    .cta .arrow {
+      background: var(--green);
+      color: var(--navy);
+      font-size: 1.14em;
+      width: 2.45em;
+      flex: none;
+    }
     .cta:hover { background: #101e4499; border-color: #6aa33470; }
-    .cta-copy { gap: .04em; color: #fff; }
-    .cta-copy > :first-child { font-size: .82em; font-weight: 400; }
-    .cta-url { font-size: 1.18em; font-weight: 500; opacity: 1; }
+    .cta-copy { gap: .26em; color: #fff; line-height: 1.1; }
+    .cta-copy > :first-child { font-size: .82em; font-weight: 400; color: #dce5f6; }
+    .cta-url { font-size: 1.32em; font-weight: 500; opacity: 1; }
+    @media (min-width: 901px) { .cta { align-self: stretch; } }
     @media (max-width: 450px) {
-      .cta { padding: 10px 10px 10px 6vw; gap: 4vw; font-size: 5.4vw; min-height: 0; }
-      .cta .arrow { width: 15vw; font-size: 6vw; }
+      .cta { font-size: 5.4vw; padding-inline: 1.65em .9em; gap: 1.4em; }
     }
     @media (min-width: 901px) and (max-height: 850px) { .updates { min-height: 6vw; } }
     @media (max-width: 900px) {
