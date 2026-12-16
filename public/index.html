@@ -62,17 +62,6 @@
     .cta-copy { gap: .04em; }
     .cta-copy > :first-child { font-size: .82em; font-weight: 400; }
     .cta-url { color: var(--link-ink); font-size: 1.18em; font-weight: 500; opacity: 1; }
-    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-      @supports (background-clip: text) {
-        .cta-url {
-          background: linear-gradient(110deg, var(--link-ink) 40%, #16457b 47%, #eef8df 50%, #16457b 53%, var(--link-ink) 60%);
-          background-size: 250% 100%;
-          background-clip: text;
-          color: transparent;
-          animation: text-shimmer 18s ease-in-out infinite;
-        }
-      }
-    }
     @media (max-width: 450px) {
       .cta { padding: 10px 10px 10px 6vw; gap: 4vw; font-size: 5.4vw; min-height: 0; }
       .cta .arrow { width: 15vw; font-size: 6vw; }
