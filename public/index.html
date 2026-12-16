@@ -57,32 +57,25 @@
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
     .cta {
-      --green: #94bb48;
       background: #07102d90;
       border-color: #ffffff1c;
-      border-radius: 999px;
+      border-radius: clamp(18px, 1.3vw, 48px);
       box-shadow: none;
-      font-size: clamp(22px, 2vw, 80px);
-      padding: .72em 1em .72em 2em;
-      gap: 2em;
+      font-size: clamp(21px, 2vw, 80px);
+      padding: .9em 1.35em .9em 1.1em;
+      gap: 1em;
       min-height: 4.5em;
       max-width: 100%;
     }
-    .cta .arrow {
-      background: var(--green);
-      color: var(--navy);
-      font-size: 1.14em;
-      width: 2.45em;
-      flex: none;
-    }
-    .cta:hover { background: #101e4499; border-color: #6aa33470; }
-    .cta-copy { gap: .26em; color: #fff; line-height: 1.1; }
-    .cta-copy > :first-child { font-size: .82em; font-weight: 400; color: #dce5f6; }
-    .cta-url { font-size: 1.32em; font-weight: 500; opacity: 1; }
+    .cta:hover { background: #101e4499; border-color: #ffffff45; }
+    .cta-globe { color: #c8d6ed; width: 2em; height: 2em; stroke-width: 1.15; flex: none; }
+    .cta-copy { border-left: 1px solid #ffffff30; padding-left: 1em; gap: .28em; color: white; line-height: 1.1; }
+    .cta-copy > :first-child { font-size: .8em; font-weight: 400; color: #d0daef; }
+    .cta-url { display: flex; align-items: center; gap: .36em; font-size: 1.4em; font-weight: 500; opacity: 1; }
+    .cta-url svg { font-size: .65em; stroke-width: 2; transition: transform .2s; }
+    .cta:hover .cta-url svg { transform: translate(2px,-2px); }
     @media (min-width: 901px) { .cta { align-self: stretch; } }
-    @media (max-width: 450px) {
-      .cta { font-size: 5.4vw; padding-inline: 1.65em .9em; gap: 1.4em; }
-    }
+    @media (max-width: 450px) { .cta { font-size: 5.25vw; } }
     @media (min-width: 901px) and (max-height: 850px) { .updates { min-height: 6vw; } }
     @media (max-width: 900px) {
       .updates { flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; }
@@ -112,7 +105,17 @@
         <p lang="en" class="subtitle">Business To Business Services</p>
       </div>
       <div class="hero-bottom">
-        <a class="cta" href="https://elko.is/b2b"><span class="cta-copy"><span>Nánari upplýsingar</span><span class="cta-url">elko.is/b2b</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+        <a class="cta" href="https://elko.is/b2b">
+          <svg class="cta-globe" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+            <path d="M2 12h20M3.5 6.75Q12 10 20.5 6.75M3.5 17.25Q12 14 20.5 17.25"/>
+          </svg>
+          <span class="cta-copy">
+            <span>Nánari upplýsingar</span>
+            <span class="cta-url">elko.is/b2b<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </span>
+        </a>
         <a class="qr-panel" href="https://elko.is/minar/fyrirtaeki" aria-label="Opna Mínar síður fyrirtækja eða skanna QR-kóðann til að skrá þig inn">
           <img class="qr-code" src="./images/b2b-qr.svg" alt="QR-kóði fyrir https://elko.is/minar/fyrirtaeki" width="330" height="330">
           <span class="qr-copy"><span class="qr-label">Mínar síður</span><span class="qr-description">Skannaðu til að skrá þig inn</span><span class="qr-url">elko.is/minar/fyrirtaeki <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
