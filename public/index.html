@@ -9,6 +9,26 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./logos/favicon.png">
   <link rel="stylesheet" href="./style.css?v=2bef4b92fc14">
   <script src="./screen.js" defer></script>
+  <style>
+    .subtitle { position: relative; z-index: 1; margin: 0 0 .5em; font-size: max(18px, 4.5vw); line-height: 1.1; font-weight: 500; color: white; }
+    @media (min-width: 701px) {
+      .title-brand img { width: 12vw; }
+      .title-brand { margin-bottom: .6vw; }
+      .title-service { font-size: 13vw; padding-bottom: .06em; background: none; color: white; -webkit-text-fill-color: currentColor; }
+      main { padding: 0; justify-content: space-evenly; }
+      .qr-panel { position: static; }
+      .hero-bottom { margin-top: 0; }
+    }
+    @media (min-width: 901px) and (max-height: 850px) {
+      .qr-code { width: 7vw; }
+      .qr-panel { padding: .65vw; }
+      .service-links a { min-height: 6vw; padding: .7vw 1vw; font-size: 1.65vw; gap: .5vw; }
+      .subtitle { margin-bottom: .2em; }
+    }
+    @media (min-width: 701px) {
+      header, footer { padding: 1vw 0; }
+    }
+  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><div class="glow glow-one"></div><div class="glow glow-two"></div></div>
@@ -24,7 +44,7 @@
     </header>
     <main>
       <h1><span class="title-brand"><img src="./logos/elko-white.png" alt="ELKO" width="2839" height="1422" fetchpriority="high"></span><span class="title-service">Fyrirtækja<wbr>ráðgjöf</span></h1>
-      <p lang="en" style="position: relative; z-index: 1; margin: -0.45em 0 0.6em; font-size: clamp(18px, 2.6vw, 96px); line-height: 1.2; color: #fff;">Business To Business Services</p>
+      <p lang="en" class="subtitle">Business To Business Services</p>
       <div class="hero-bottom">
         <a class="cta" href="https://elko.is/b2b"><span class="cta-copy"><span>Nánari upplýsingar</span><span class="cta-url">elko.is/b2b</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
         <a class="qr-panel" href="https://elko.is/minar/fyrirtaeki" aria-label="Opna Mínar síður fyrirtækja eða skanna QR-kóðann til að skrá þig inn">
