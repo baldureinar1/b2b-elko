@@ -78,7 +78,7 @@
     .hero-bottom > a { justify-content: center; min-width: 0; }
     @media (min-width: 901px) {
       .hero-bottom {
-        grid-template-columns: repeat(2, minmax(0, clamp(410px, 30vw, 1200px)));
+        grid-template-columns: minmax(0, clamp(410px, 30vw, 1200px)) minmax(0, max-content);
         gap: 2vw;
         justify-content: space-between;
       }
@@ -98,7 +98,12 @@
     @media (prefers-reduced-motion: reduce) { .messages a[inert] { transform: none; } }
     .hero-bottom .qr-panel { inset: auto; }
     @media (min-width: 901px) {
-      .hero-bottom .qr-panel { justify-self: end; width: fit-content; max-width: 100%; }
+      .hero-bottom .qr-panel {
+        justify-content: flex-start;
+        padding-inline: clamp(14px, 1vw, 40px);
+        gap: clamp(16px, 1.3vw, 52px);
+      }
+      .hero-bottom .qr-code { margin: 0; }
     }
     @property --panel-angle {
       syntax: "<angle>";
