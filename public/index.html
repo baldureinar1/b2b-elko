@@ -56,18 +56,22 @@
     }
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
-    .controls:not([hidden]) { display: flex; align-items: center; }
-    .controls button { background: transparent; border: 0; padding: .22vw; width: max(32px, 2.8vw); height: max(44px, 3vw); }
-    .controls button[aria-current]::before { content: ""; display: block; height: max(4px, .32vw); border-radius: 1em; background: #ffffff42; }
-    .controls button[aria-current="true"]::before { background: var(--accent); }
-    .controls button:hover::before { background: white; }
-    .controls .pause { display: grid; place-items: center; margin-left: .5vw; font-size: max(24px, 1.65vw); }
-    .pause svg { stroke-width: 3; }
+    .cta {
+      background: linear-gradient(110deg, #b9eb83, #91d451);
+      border-radius: 999px; padding: .35em .35em .35em 1.1em;
+      gap: 1em; font-size: clamp(24px, 2.1vw, 84px);
+      box-shadow: inset 0 1px 0 #fff6, 0 8px 22px #08033240;
+    }
+    .cta:hover { background: #b9eb83; }
+    .cta-copy { gap: .06em; }
+    .cta-copy > :first-child { font-size: .72em; font-weight: 400; }
+    .cta-url { font-size: 1.45em; font-weight: 500; opacity: 1; line-height: 1; }
+    .cta .arrow { font-size: 1.25em; width: 2em; color: #b9eb83; }
+    .cta .arrow svg { stroke-width: 2; }
+    @media (max-width: 400px) { .cta { font-size: 6vw; } }
     @media (min-width: 901px) and (max-height: 850px) { .updates { min-height: 6vw; } }
     @media (max-width: 900px) {
       .updates { flex-direction: column; align-items: stretch; gap: 0; padding-top: 18px; }
-      .controls { justify-content: center; }
-      .controls button { width: 44px; padding: 4px; }
     }
     @media (prefers-reduced-motion: reduce) { .messages a[inert] { transform: none; } }
   </style>
@@ -111,14 +115,6 @@
           <a href="https://elko.is/b2b/reikningsvidskipti#nyskraning-fyrirtaekjab2b" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h11v8M2 21h12M8 9h3M8 13h3M8 17h2M18 15v6M15 18h6"/></svg></span>Skráðu fyrirtækið þitt hjá ELKO</a>
           <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-7.5A7.5 7.5 0 0 1 9.5 7h3a7.5 7.5 0 0 1 7.5 4.5Z"/><path d="M7 11h7M7 15h4M8 7V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6l-2-1"/></svg></span>Vantar þig ráðgjöf? Við erum hér fyrir þig!</a>
         </div>
-        <div class="controls" hidden>
-          <button type="button" aria-label="Þægilegri viðskipti!" aria-current="true"></button>
-          <button type="button" aria-label="Allar nótur finnast á Mínum Síðum!" aria-current="false"></button>
-          <button type="button" aria-label="Sæktu um reikningsviðskipti" aria-current="false"></button>
-          <button type="button" aria-label="Skráðu fyrirtækið þitt hjá ELKO" aria-current="false"></button>
-          <button type="button" aria-label="Vantar þig ráðgjöf? Við erum hér fyrir þig!" aria-current="false"></button>
-          <button type="button" class="pause" aria-label="Gera hlé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
-        </div>
       </section>
     </footer>
     <p class="screen-status" role="status"></p>
@@ -145,9 +141,6 @@
 
     // Keep each message in the same grid cell so the display never shifts.
     const messages = [...document.querySelectorAll('.messages a')];
-    const controls = document.querySelector('.controls');
-    const steps = controls.querySelectorAll('[aria-current]');
-    const pause = controls.querySelector('.pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let paused = motion.matches;
     let current = 0;
@@ -162,30 +155,33 @@
 
     function showMessage(index) {
       messages[current].inert = true;
-      steps[current].setAttribute('aria-current', 'false');
       current = index;
       messages[current].inert = false;
-      steps[current].setAttribute('aria-current', 'true');
       schedule();
     }
 
-    function setPaused(value) {
-      paused = value;
-      pause.setAttribute('aria-label', paused ? 'Hefja sjálfvirka spilun' : 'Gera hlé');
-      pause.querySelector('path').setAttribute('d', paused ? 'M7 5l11 7-11 7Z' : 'M8 6v12M16 6v12');
+    // Keyboard controls for the display operator.
+    document.addEventListener('keydown', event => {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        showMessage((current + direction + messages.length) % messages.length);
+        return;
+      }
+      if (event.key.toLowerCase() !== 'p') return;
+      paused = !paused;
       schedule();
-    }
-
-    controls.hidden = false;
-    steps.forEach((step, i) => step.addEventListener('click', () => showMessage(i)));
-    pause.addEventListener('click', () => setPaused(!paused));
+    });
     messages.forEach(link => {
       link.addEventListener('focus', schedule);
       link.addEventListener('blur', () => queueMicrotask(schedule));
     });
     document.addEventListener('visibilitychange', schedule);
-    motion.addEventListener('change', () => setPaused(motion.matches));
-    setPaused(paused);
+    motion.addEventListener('change', () => {
+      paused = motion.matches;
+      schedule();
+    });
+    schedule();
   </script>
 </body>
 </html>
