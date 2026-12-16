@@ -56,13 +56,16 @@
     }
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
-    .cta { font-size: clamp(26px, 1.72vw, 66px); min-height: 96px; padding: 13px 13px 13px 40px; }
+    .cta { --green: #88af38; --link-ink: #002762; color: #201645; font-size: clamp(26px, 1.72vw, 66px); min-height: 96px; padding: 13px 13px 13px 40px; }
     .cta .arrow { width: clamp(68px, 4vw, 152px); font-size: clamp(29px, 1.87vw, 70px); }
-    .cta-url { font-size: .86em; font-weight: 500; opacity: 1; }
+    .cta:hover { background: #96b93b; }
+    .cta-copy { gap: .04em; }
+    .cta-copy > :first-child { font-size: .82em; font-weight: 400; }
+    .cta-url { color: var(--link-ink); font-size: 1.18em; font-weight: 500; opacity: 1; }
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
       @supports (background-clip: text) {
         .cta-url {
-          background: linear-gradient(110deg, var(--navy) 40%, #243478 47%, #eef8df 50%, #243478 53%, var(--navy) 60%);
+          background: linear-gradient(110deg, var(--link-ink) 40%, #16457b 47%, #eef8df 50%, #16457b 53%, var(--link-ink) 60%);
           background-size: 250% 100%;
           background-clip: text;
           color: transparent;
