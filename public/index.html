@@ -56,6 +56,18 @@
       transition: opacity .35s .25s, transform .45s .2s;
     }
     .messages a[inert] { opacity: 0; transform: translateY(.22em); transition-delay: 0s; pointer-events: none; }
+    .messages strong { font-weight: inherit; color: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      @supports (background-clip: text) {
+        .messages strong {
+          background: linear-gradient(110deg, #9ac967 30%, #dcffad 48%, #98dc77 64%, #9ac967 80%);
+          background-size: 250% 100%;
+          background-clip: text;
+          color: transparent;
+        }
+        .messages a:not([inert]) strong { animation: text-shimmer 6s ease-in-out infinite; }
+      }
+    }
     .messages svg { color: var(--accent); stroke-linecap: round; stroke-linejoin: round; width: 1.3em; height: 1.3em; }
     .cta {
       background: #07102d90;
@@ -179,18 +191,18 @@
     <footer>
       <section class="updates" aria-label="Þjónusta fyrir fyrirtæki">
         <div class="messages">
-          <a href="https://elko.is/b2b"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6-8.49M8 11l4 4L21 5"/></svg></span>Þægilegri viðskipti!</a>
-          <a href="https://elko.is/b2b/skrifstofulausnir" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span>Þarf að endurnýja búnaðinn á skrifstofunni?</a>
-          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-7.5A7.5 7.5 0 0 1 9.5 7h3a7.5 7.5 0 0 1 7.5 4.5Z"/><path d="M7 11h7M7 15h4M8 7V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6l-2-1"/></svg></span>Persónuleg og fagleg þjónusta</a>
-          <a href="https://elko.is/b2b" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12zM7 7h1v1H7z"/></svg></span>Mikið úrval á lágu verði</a>
-          <a href="https://elko.is/minar/fyrirtaeki" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h13a3 3 0 0 0 3-3V4H7v13a2 2 0 0 1-4 0v-2h4m4-6h5m-5 4h4"/></svg></span>Þú finnur allar nótur á Mínum síðum</a>
-          <a href="https://elko.is/b2b/skrifstofulausnir" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span>Við hjálpum þér að velja skjá fyrir fundarherbergið</a>
-          <a href="https://elko.is/b2b" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13H2zm4 0V11h12v10M6 15h12M6 18h12"/></svg></span>Stærsti heimilis- og raftækjalager á Norðurlöndunum</a>
-          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-7.5A7.5 7.5 0 0 1 9.5 7h3a7.5 7.5 0 0 1 7.5 4.5Z"/><path d="M7 11h7M7 15h4M8 7V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6l-2-1"/></svg></span>Fáðu tilboð sem hentar þínu fyrirtæki</a>
-          <a href="https://elko.is/minar/fyrirtaeki" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h11v8M2 21h12M8 9h3M8 13h3M8 17h2M18 15v6M15 18h6"/></svg></span>Aðeins prókúruhafar geta skráð fyrirtæki á Mínum síðum</a>
-          <a href="https://elko.is/b2b/reikningsvidskipti" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>Sæktu um reikningsviðskipti</a>
-          <a href="https://elko.is/b2b/reikningsvidskipti" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg></span>Prókúruhafar geta stofnað og breytt viðskiptaheimildum</a>
-          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6-8.49M8 11l4 4L21 5"/></svg></span>Við sérsníðum lausnir fyrir stór og smá fyrirtæki</a>
+          <a href="https://elko.is/b2b"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6-8.49M8 11l4 4L21 5"/></svg></span><span>Þægilegri viðskipti!</span></a>
+          <a href="https://elko.is/b2b/skrifstofulausnir" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span><span>Þarf að endurnýja búnaðinn á skrifstofunni?</span></a>
+          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-7.5A7.5 7.5 0 0 1 9.5 7h3a7.5 7.5 0 0 1 7.5 4.5Z"/><path d="M7 11h7M7 15h4M8 7V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6l-2-1"/></svg></span><span>Persónuleg og fagleg þjónusta</span></a>
+          <a href="https://elko.is/b2b" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12zM7 7h1v1H7z"/></svg></span><span>Mikið úrval á <strong>lágu</strong> verði</span></a>
+          <a href="https://elko.is/minar/fyrirtaeki" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h13a3 3 0 0 0 3-3V4H7v13a2 2 0 0 1-4 0v-2h4m4-6h5m-5 4h4"/></svg></span><span>Þú finnur allar nótur á <strong>Mínum síðum</strong></span></a>
+          <a href="https://elko.is/b2b/skrifstofulausnir" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span><span>Við hjálpum þér að velja skjá fyrir fundarherbergið</span></a>
+          <a href="https://elko.is/b2b" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13H2zm4 0V11h12v10M6 15h12M6 18h12"/></svg></span><span><strong>Stærsti</strong> heimilis- og raftækjalager á Norðurlöndunum</span></a>
+          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-4 3v-7.5A7.5 7.5 0 0 1 9.5 7h3a7.5 7.5 0 0 1 7.5 4.5Z"/><path d="M7 11h7M7 15h4M8 7V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6l-2-1"/></svg></span><span>Fáðu <strong>tilboð</strong> sem hentar þínu fyrirtæki</span></a>
+          <a href="https://elko.is/minar/fyrirtaeki" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h11v8M2 21h12M8 9h3M8 13h3M8 17h2M18 15v6M15 18h6"/></svg></span><span>Aðeins <strong>prókúruhafar</strong> geta skráð fyrirtæki á <strong>Mínum síðum</strong></span></a>
+          <a href="https://elko.is/b2b/reikningsvidskipti" inert><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><span>Sæktu um reikningsviðskipti</span></a>
+          <a href="https://elko.is/b2b/reikningsvidskipti" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg></span><span><strong>Prókúruhafar</strong> geta stofnað og breytt viðskiptaheimildum</span></a>
+          <a href="https://elko.is/b2b#fyrirtaekjaradgjof" inert><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6-8.49M8 11l4 4L21 5"/></svg></span><span>Við sérsníðum lausnir fyrir <strong>stór</strong> og <strong>smá</strong> fyrirtæki</span></a>
         </div>
       </section>
     </footer>
