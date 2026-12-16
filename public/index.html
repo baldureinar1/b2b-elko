@@ -38,6 +38,7 @@
     }
     @media (min-width: 701px) {
       header, footer { padding: 1vw 0; }
+      header { position: relative; z-index: 2; transform: translateY(var(--contact-offset, 0px)); }
     }
     @media (max-width: 700px) {
       .title-service { font-size: 11.43vw; }
@@ -83,5 +84,24 @@
     </footer>
     <p class="screen-status" role="status"></p>
   </div>
+  <script>
+    // Move only the controls, keeping the heading and footer in their original positions.
+    const contactRow = document.querySelector('header');
+    const headingGroup = document.querySelector('.service-heading');
+    const titleLine = document.querySelector('.title-service');
+
+    function centerContactRow() {
+      const gap = headingGroup.getBoundingClientRect().top -
+        document.querySelector('.page').getBoundingClientRect().top - contactRow.offsetHeight;
+      // Allow for the headline font's whitespace above the capitals.
+      const inset = parseFloat(getComputedStyle(titleLine).fontSize) * 0.15;
+      contactRow.style.setProperty('--contact-offset', Math.max(0, (gap + inset) / 2) + 'px');
+    }
+
+    const layoutObserver = new ResizeObserver(centerContactRow);
+    document.querySelectorAll('header, main, .service-heading, .hero-bottom').forEach(
+      element => layoutObserver.observe(element)
+    );
+  </script>
 </body>
 </html>
