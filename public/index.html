@@ -51,7 +51,8 @@
     }
     .messages { display: grid; flex: 1; }
     .messages a {
-      grid-area: 1 / 1; display: flex; align-items: center; gap: .7em;
+      grid-area: 1 / 1; place-self: center start;
+      display: flex; align-items: center; gap: .7em;
       font-size: clamp(18px, 2.55vw, 110px); line-height: 1.2; font-weight: 500;
       transition: opacity .35s .25s, transform .45s .2s;
     }
@@ -148,7 +149,7 @@
     }
     #away-toggle {
       position: fixed; right: 0; bottom: 0; z-index: 100;
-      width: clamp(56px, 5vw, 160px); aspect-ratio: 1;
+      width: clamp(96px, 12vw, 480px); height: clamp(56px, 5vw, 160px);
       padding: 0; border: 0; background: transparent;
       touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
